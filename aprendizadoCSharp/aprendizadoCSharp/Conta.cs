@@ -7,9 +7,9 @@ namespace aprendizadoCSharp
 {
     internal class Conta
     {
-        public int NumeroConta { get; set; }
+        public int NumeroConta { get; private set; }
         public string Titular { get; set; }
-        public decimal Saldo { get; set; }
+        public decimal Saldo { get; private set; }
 
         public Conta() { }
 
@@ -22,12 +22,13 @@ namespace aprendizadoCSharp
 
        public Conta(int numeroConta, string titular, decimal saldo) : this(numeroConta, titular)
         {
+            // O certo era o método deposito realizar a ação, já que ele que tem a lógica
             Saldo = saldo;
         }
 
         public override string ToString()
         {
-            return $"Conta {NumeroConta}, Titular: {Titular}, Saldo: $ {Saldo}";
+            return $"Conta {NumeroConta}, Titular: {Titular}, Saldo: $ {Saldo:F2}";
         }
 
         public void Depositar()

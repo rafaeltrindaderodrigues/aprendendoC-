@@ -1,22 +1,22 @@
 ﻿using aprendizadoCSharp;
 using System.Globalization;
 
-
-Conta c = new Conta();
 Console.Write("Entre o número da conta: ");
-c.NumeroConta = int.Parse(Console.ReadLine());
+int numeroConta = int.Parse(Console.ReadLine());
 
 Console.Write("Entre o titular da conta: ");
-c.Titular = Console.ReadLine();
+string titular = Console.ReadLine();
 
 Console.Write("Haverá depósito inicial (s/n)? ");
-c.Saldo = 0;
+decimal saldo = 0;
 
 if (Console.ReadLine().ToLower() == "s")
 {
     Console.Write("Entre o valor do depósito inicial: ");
-    c.Saldo = decimal.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+    saldo = decimal.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
 }
+
+Conta c = new (numeroConta, titular, saldo);
 
 Console.WriteLine("Dados da conta: ");
 Console.WriteLine(c);
